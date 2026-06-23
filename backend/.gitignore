@@ -1,0 +1,10 @@
+.dart_tool/
+.packages
+build/
+.env
+service-account.json
+*.g.dart
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

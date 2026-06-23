@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // This backend is the ONLY client that ever talks to Firestore - the
+    // Flutter app never imports cloud_firestore directly, it only calls
+    // the Dart Frog REST API. The Admin SDK bypasses these rules entirely,
+    // so this just denies any *other* direct client access (e.g. someone
+    // accidentally wiring up the Firebase JS/Flutter SDK against the same
+    // project) as a defense-in-depth default for local development.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

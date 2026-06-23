@@ -1,0 +1,15 @@
+name: task_shared
+description: >
+  Shared domain model for the Task Tracker App. Used by both flutter_app
+  (client) and backend (Dart Frog server) so the JSON contract between them
+  has a single source of truth instead of being duplicated by hand on
+  both sides.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^4.0.0

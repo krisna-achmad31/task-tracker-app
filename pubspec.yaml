@@ -1,0 +1,45 @@
+name: task_tracker_app
+description: >
+  Task Tracker App - Flutter technical test submission. See README.md for
+  architecture, state management rationale, and how to run.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management. See README "State Management" for why Cubit
+  # (flutter_bloc) was chosen over Riverpod/Provider for this app.
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Networking.
+  dio: ^5.4.3
+
+  # Local caching for the "offline support sederhana" bonus - persists the
+  # last successful task list so the app has something to show with no
+  # network connection.
+  shared_preferences: ^2.2.3
+
+  # Date formatting on the Task Detail page.
+  intl: ^0.19.0
+
+  # Shared Task model/validation - single source of truth with the Dart
+  # Frog backend. See ../packages/task_shared.
+  task_shared:
+    path: packages/task_shared
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  bloc_test: ^9.1.7
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true

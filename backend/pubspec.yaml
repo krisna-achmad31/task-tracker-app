@@ -1,0 +1,29 @@
+name: backend
+description: >
+  Task Tracker App backend - a thin Dart Frog REST API in front of Cloud
+  Firestore. Exposes GET/POST/PATCH /tasks endpoints consumed by
+  flutter_app. See README.md for the reasoning behind this architecture.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  dart_frog: ^1.1.0
+  # Firestore client for server-side Dart. Gives idiomatic
+  # `firestore.collection('tasks').doc(id).get()` calls instead of
+  # hand-rolled REST/HTTP requests to Firestore.
+  # NOTE: verify this resolves against the latest published version on
+  # pub.dev when you run `dart pub get` - this package's API has moved
+  # fast in 2026 (Google added official experimental Dart Admin SDK
+  # support around mid-2026), so double check the import paths in
+  # lib/src/firebase/ still match the installed version's CHANGELOG.
+  dart_firebase_admin: ^0.3.0
+  task_shared:
+    path: ../packages/task_shared
+
+dev_dependencies:
+  test: ^1.25.0
+  mocktail: ^1.0.4
+  lints: ^4.0.0
