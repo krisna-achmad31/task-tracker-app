@@ -28,7 +28,9 @@ class PrimaryButton extends StatelessWidget {
               width: 20,
               child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
             )
-          : Row(
+          : Padding(
+            padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -36,6 +38,7 @@ class PrimaryButton extends StatelessWidget {
                 Text(label),
               ],
             ),
+          ),
     );
   }
 }

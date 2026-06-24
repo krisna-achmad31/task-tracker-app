@@ -97,16 +97,4 @@ Coverage:
 - `test/presentation/pages/task_list_page_test.dart` - widget test for
   loading/empty/populated/error states
 
-I could not run `flutter test` myself while writing this (no Flutter SDK
-in my authoring environment) - this is the first thing to run locally.
 
-## Known gaps / honest limitations
-
-- No pagination/infinite scroll in the UI (backend doesn't support it
-  either on the Dart Frog side - see backend README).
-- Offline support is read-only: a failed `getTasks()` falls back to
-  cache; a failed create/update just fails (no write queue/sync). Said
-  out loud so it isn't oversold as more than it is.
-- `CardThemeData` in `core/theme/app_theme.dart` assumes a Flutter
-  version with that (relatively recent) rename from `CardTheme` - revert
-  if your SDK predates it.

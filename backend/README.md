@@ -117,15 +117,4 @@ this is the standard documented Dart Frog testing pattern. I could not
 actually execute `dart test` while authoring this (no Dart SDK in my
 environment) - this is the first thing to run after cloning.
 
-## Known gaps / honest limitations
 
-- Pagination is not implemented on this backend (the earlier Node mock
-  in `../backend-node-mock` has `?page=&limit=` if you want to compare).
-- `backend/Dockerfile` was hand-written, not generated via
-  `dart_frog build` (CLI unavailable in my authoring environment) -
-  regenerate and diff if it doesn't build.
-- No automated test against a real/emulated Firestore instance - the
-  `FirestoreTaskRepository` itself is exercised only by manual testing
-  you'll do locally, not by `dart test` (which uses the fake repository
-  instead, by design, to stay fast and not require the emulator running
-  in CI).

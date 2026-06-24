@@ -93,6 +93,7 @@ class _TaskDetailView extends StatelessWidget {
                   isLoading: state.isUpdatingStatus,
                   onPressed: () => _toggleStatus(context),
                 ),
+
               ],
             ),
           );
